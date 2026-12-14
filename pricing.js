@@ -1,0 +1,3 @@
+document.querySelector('#print-offer')?.addEventListener('click',()=>window.print());
+const input=document.querySelector('#request-count');
+input?.addEventListener('input',()=>{let count=Number(input.value);if(!Number.isFinite(count)||count<0||count>100000){document.querySelector('#api-cost').textContent='0–100.000 arası girin';document.querySelector('#total-cost').textContent='—';return;}count=Math.floor(count);const cost=(count*Number(input.dataset.input)*2+count*Number(input.dataset.output)*10)/1e6;const fmt=value=>'$'+value.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});document.querySelector('#api-cost').textContent=fmt(cost);document.querySelector('#total-cost').textContent=fmt(cost+12);});
